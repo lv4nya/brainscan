@@ -1,0 +1,28 @@
+"""Settings shared by every script: paths, the random seed and the file list."""
+
+from pathlib import Path
+
+PROJECT_DIR = Path(__file__).resolve().parent
+DATA_DIR = PROJECT_DIR / "data"  # downloads, ignored by Git
+OUTPUTS_DIR = PROJECT_DIR / "outputs"  # generated files, ignored by Git
+
+SEED = 42
+
+# This is a *dataset* repository, so Hugging Face calls need repo_type="dataset".
+HF_REPO_ID = "pscotti/mindeyev2"
+HF_REPO_TYPE = "dataset"
+
+VOXEL_FILE = "betas_all_subj01_fp32_renorm.hdf5"
+IMAGE_FILE = "coco_images_224_float16.hdf5"
+
+# One file per scanning session: 0.tar is session 1 and 39.tar is session 40.
+TRAIN_FILES = [f"wds/subj01/train/{number}.tar" for number in range(40)]
+
+# "new_test" is the current official test set. The folder called "test" belongs
+# to an older NSD release and must not be used.
+TEST_FILE = "wds/subj01/new_test/0.tar"
+
+REQUIRED_FILES = [VOXEL_FILE, IMAGE_FILE, *TRAIN_FILES, TEST_FILE]
+
+# Space to leave free after a download, so that the disk is never filled up.
+SPARE_DISK_BYTES = 5 * 1000**3
