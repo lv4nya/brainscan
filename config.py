@@ -40,3 +40,13 @@ TRIALS_PER_SESSION = 750
 VALIDATION_SHARE = 0.1  # share of the unique training images
 
 TRIAL_TABLE_FILE = OUTPUTS_DIR / "trials.csv"
+
+# Frozen CLIP model that turns each photo into 512 numbers (PRD section 7.1).
+CLIP_MODEL = "ViT-B-32"
+CLIP_WEIGHTS = "laion2b_s34b_b79k"
+CLIP_BATCH_SIZE = 64
+
+EMBEDDINGS_FILE = OUTPUTS_DIR / "clip_embeddings.npy"
+EMBEDDING_INDEX_FILE = OUTPUTS_DIR / "clip_image_indices.npy"
+EMBEDDING_INFO_FILE = OUTPUTS_DIR / "clip_embeddings.json"
+NEIGHBOUR_PREVIEW_FILE = OUTPUTS_DIR / "neighbour_preview.png"

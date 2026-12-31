@@ -1,4 +1,4 @@
-# Milestones 1 and 2. Later milestones add their own libraries.
+# Milestones 1 to 3. Later milestones add their own libraries.
 # Needs Python 3.11 or newer.
 huggingface_hub==2.9.0
 pytest==9.2.0
@@ -8,3 +8,5 @@ h5py==3.16.0
 scikit-learn==1.9.1
 matplotlib==3.11.2
 jupyterlab==4.7.0
+torch==2.16.0
+open_clip_torch==4.3.0

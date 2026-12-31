@@ -11,8 +11,8 @@ Guessing at random would be right 1 time in 300, about 0.33%.
 The project uses one participant, `subj01`. The model will be tested on images
 `subj01` saw that were held out from training. It is not tested on other people.
 
-**Status:** Milestones 1 and 2: a safe downloader, the trial table and the leakage
-checks. There are no results yet.
+**Status:** Milestones 1 to 3: a safe downloader, the trial table, the leakage checks
+and the CLIP embeddings. There are no results yet.
 
 ## Setup
 
@@ -89,6 +89,21 @@ trials together, but not over the test trials. This suggests that test trials we
 used for that step. It also means the values reflect all 40 sessions, so experiments
 that train on only a few sessions will benefit slightly from later ones.
 
+## Making the CLIP embeddings
+
+This gives each photo 512 numbers that describe its content, using a pretrained CLIP
+model (OpenCLIP `ViT-B-32` with `laion2b_s34b_b79k` weights). CLIP is frozen, which
+means that it is never trained here. No GPU is needed:
+
+```powershell
+.venv\Scripts\python make_embeddings.py
+```
+
+The first run downloads the CLIP weights, about 605 MB. Your photos stay on your
+computer. The results go into `outputs/`, along with `neighbour_preview.png`, which
+shows some photos beside the ones CLIP finds most similar. Do not share that picture,
+because it contains NSD photos.
+
 ## Running the tests
 
 The tests use made-up data. They need no internet and no NSD data:
@@ -103,6 +118,7 @@ The tests use made-up data. They need no internet and no NSD data:
 |---|---|
 | The minimal file list and safe downloader | NSD brain recordings, collected by the NSD team |
 | Trial table, grouped validation split and leakage checks | Preprocessed `subj01` files and the official test split, from the MindEye2 authors |
+| Script that applies CLIP to the photos | Pretrained CLIP weights from LAION, through OpenCLIP |
 | Tests for all of the above | Open-source Python libraries, listed in `requirements.txt` |
 
 ## Credits
