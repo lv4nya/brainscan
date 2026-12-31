@@ -106,3 +106,28 @@ def check_no_leakage(train, validation, test):
         raise ValueError("leakage: a shared-1000 image is in train")
     if not (test["is_shared1000"] == 1).all():
         raise ValueError("leakage: a test image is not a shared-1000 image")
+
+
+def find_embedding_rows(image_indexes, embedding_index):
+    """Return the row of the embedding file that holds each photo.
+
+    embedding_index is the saved, sorted list of which photo each row belongs to.
+    """
+    rows = np.searchsorted(embedding_index, image_indexes)
+    # searchsorted always returns a position, even for a photo that is absent.
+    rows = np.minimum(rows, len(embedding_index) - 1)
+    if not np.array_equal(embedding_index[rows], image_indexes):
+        raise ValueError("a photo has no saved embedding")
+    return rows
+
+
+def average_repeats(predictions, image_indexes):
+    """Average the predictions for repeats of the same photo.
+
+    Returns one row per photo, and the photo that each row belongs to.
+    """
+    unique_images, group = np.unique(image_indexes, return_inverse=True)
+    averages = np.zeros((len(unique_images), predictions.shape[1]))
+    np.add.at(averages, group, predictions)
+    repeat_counts = np.bincount(group)
+    return averages / repeat_counts[:, None], unique_images

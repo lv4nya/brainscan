@@ -11,8 +11,9 @@ Guessing at random would be right 1 time in 300, about 0.33%.
 The project uses one participant, `subj01`. The model will be tested on images
 `subj01` saw that were held out from training. It is not tested on other people.
 
-**Status:** Milestones 1 to 3: a safe downloader, the trial table, the leakage checks
-and the CLIP embeddings. There are no results yet.
+**Status:** Milestones 1 to 4: a safe downloader, the trial table, the leakage checks,
+the CLIP embeddings, the retrieval metric and a mean baseline. No model has been
+trained on brain data yet, and there are no test results.
 
 ## Setup
 
@@ -104,6 +105,22 @@ computer. The results go into `outputs/`, along with `neighbour_preview.png`, wh
 shows some photos beside the ones CLIP finds most similar. Do not share that picture,
 because it contains NSD photos.
 
+## Scoring
+
+The main score will be **top-1 retrieval**: for each brain response, is the right photo
+the most similar of 300 candidates? It is repeated for 30 fixed random draws. The code
+is in `retrieval.py`.
+
+This command scores the mean baseline on validation photos. The baseline ignores the
+brain and always predicts the average training embedding, so it should score chance:
+
+```powershell
+.venv\Scripts\python retrieval.py
+```
+
+It reports the **percentile rank**, the share of wrong photos ranked below the right
+one. 0.5 is chance and 1.0 is perfect.
+
 ## Running the tests
 
 The tests use made-up data. They need no internet and no NSD data:
@@ -118,6 +135,7 @@ The tests use made-up data. They need no internet and no NSD data:
 |---|---|
 | The minimal file list and safe downloader | NSD brain recordings, collected by the NSD team |
 | Trial table, grouped validation split and leakage checks | Preprocessed `subj01` files and the official test split, from the MindEye2 authors |
+| Retrieval metric and mean baseline | NumPy for the calculations |
 | Script that applies CLIP to the photos | Pretrained CLIP weights from LAION, through OpenCLIP |
 | Tests for all of the above | Open-source Python libraries, listed in `requirements.txt` |
 

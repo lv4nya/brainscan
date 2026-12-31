@@ -50,3 +50,7 @@ EMBEDDINGS_FILE = OUTPUTS_DIR / "clip_embeddings.npy"
 EMBEDDING_INDEX_FILE = OUTPUTS_DIR / "clip_image_indices.npy"
 EMBEDDING_INFO_FILE = OUTPUTS_DIR / "clip_embeddings.json"
 NEIGHBOUR_PREVIEW_FILE = OUTPUTS_DIR / "neighbour_preview.png"
+
+# Retrieval test (PRD section 8): 30 random draws of 300 photos each.
+DRAW_COUNT = 30
+CANDIDATE_COUNT = 300
