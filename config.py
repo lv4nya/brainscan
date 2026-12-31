@@ -26,3 +26,17 @@ REQUIRED_FILES = [VOXEL_FILE, IMAGE_FILE, *TRAIN_FILES, TEST_FILE]
 
 # Space to leave free after a download, so that the disk is never filled up.
 SPARE_DISK_BYTES = 5 * 1000**3
+
+# What the data should look like (PRD section 5). If the real data disagrees,
+# investigate. Do not edit these numbers to make a check pass.
+EXPECTED_VOXEL_SHAPE = (30000, 15724)  # trials, voxels
+EXPECTED_IMAGE_SHAPE = (73000, 3, 224, 224)  # images, colour channels, height, width
+EXPECTED_TRAIN_TRIALS = 27000
+EXPECTED_TRAIN_IMAGES = 9000
+EXPECTED_TEST_TRIALS = 3000
+EXPECTED_TEST_IMAGES = 1000
+TRIALS_PER_SESSION = 750
+
+VALIDATION_SHARE = 0.1  # share of the unique training images
+
+TRIAL_TABLE_FILE = OUTPUTS_DIR / "trials.csv"

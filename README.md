@@ -11,12 +11,12 @@ Guessing at random would be right 1 time in 300, about 0.33%.
 The project uses one participant, `subj01`. The model will be tested on images
 `subj01` saw that were held out from training. It is not tested on other people.
 
-**Status:** Milestone 1, project setup and a safe downloader. There are no results
-yet.
+**Status:** Milestones 1 and 2: a safe downloader, the trial table and the leakage
+checks. There are no results yet.
 
 ## Setup
 
-You need Python 3.10 or newer. In Windows PowerShell, from this folder:
+You need Python 3.11 or newer. In Windows PowerShell, from this folder:
 
 ```powershell
 py -m venv .venv
@@ -59,9 +59,39 @@ here" means the file exists with the right size. It does not check the contents.
 
 Never commit NSD data, images or anything derived from individual trials.
 
+## Checking the data
+
+This reads the downloaded files, prints the real counts beside the expected ones,
+runs the leakage checks and saves `outputs/trials.csv`:
+
+```powershell
+.venv\Scripts\python inspect_data.py
+```
+
+To see some of the photos on your own computer, open the notebook. Clear its outputs
+before you commit it, because they contain NSD photos:
+
+```powershell
+.venv\Scripts\python -m jupyter lab notebooks/01_explore_data.ipynb
+```
+
+### How leakage is prevented
+
+`subj01` saw each photo three times. Splitting by trial would put the same photo in
+both training and test data, so the split is by photo. The test set is the official
+`new_test` file, and validation is 10% of the unique training photos.
+
+### A limitation of the provided voxel file
+
+The MindEye2 authors had already normalised the voxel values. Measured on the file,
+each voxel has a mean of 0 and a standard deviation of 1 over the 27,000 training
+trials together, but not over the test trials. This suggests that test trials were not
+used for that step. It also means the values reflect all 40 sessions, so experiments
+that train on only a few sessions will benefit slightly from later ones.
+
 ## Running the tests
 
-The tests use made-up file sizes. They need no internet and no NSD data:
+The tests use made-up data. They need no internet and no NSD data:
 
 ```powershell
 .venv\Scripts\python -m pytest
@@ -72,8 +102,8 @@ The tests use made-up file sizes. They need no internet and no NSD data:
 | Built in this project so far | Reused from others |
 |---|---|
 | The minimal file list and safe downloader | NSD brain recordings, collected by the NSD team |
-| Tests for the downloader | Preprocessed `subj01` files and the official test split, from the MindEye2 authors |
-| | The `huggingface_hub` and `pytest` libraries |
+| Trial table, grouped validation split and leakage checks | Preprocessed `subj01` files and the official test split, from the MindEye2 authors |
+| Tests for all of the above | Open-source Python libraries, listed in `requirements.txt` |
 
 ## Credits
 
