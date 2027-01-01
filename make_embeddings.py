@@ -2,8 +2,12 @@
 
 Run this after inspect_data.py. The first run downloads the CLIP weights (605 MB):
     python make_embeddings.py
+To use the larger CLIP model instead (1.7 GB, and hours on a CPU):
+    python make_embeddings.py --large
+If the computer stops partway, run the same command again to continue.
 """
 
+import argparse
 import json
 import sys
 
@@ -49,16 +53,36 @@ def embed_photos(photos, model):
     return embeddings.numpy()
 
 
-def embed_all(images, image_indexes, model):
-    """Embed the chosen rows of the image file in small batches."""
+def use_large_clip():
+    """Switch every CLIP setting to the larger model for this run."""
+    for name in ["CLIP_MODEL", "CLIP_WEIGHTS", "EMBEDDINGS_FILE", "EMBEDDING_INDEX_FILE",
+                 "EMBEDDING_INFO_FILE", "NEIGHBOUR_PREVIEW_FILE"]:
+        setattr(config, name, getattr(config, f"LARGE_{name}"))
+
+
+def embed_all(images, image_indexes, model, partial_file=None):
+    """Embed the chosen rows of the image file in small batches.
+
+    With a partial_file, progress is saved there and an interrupted run continues.
+    """
     batches = []
-    for start in range(0, len(image_indexes), config.CLIP_BATCH_SIZE):
+    if partial_file is not None and partial_file.exists():
+        batches.append(np.load(partial_file))
+        print(f"  Continuing after {len(batches[0])} photos")
+    first = sum(len(batch) for batch in batches)
+    for start in range(first, len(image_indexes), config.CLIP_BATCH_SIZE):
         # h5py needs sorted row numbers without repeats. image_indexes has both.
         rows = image_indexes[start : start + config.CLIP_BATCH_SIZE]
         batches.append(embed_photos(images[rows], model))
         done = start + len(rows)
         if len(batches) % 10 == 0 or done == len(image_indexes):
             print(f"  {done} of {len(image_indexes)} photos", flush=True)
+            if partial_file is not None:
+                # Write a second file, then swap it in, so that stopping halfway
+                # through the save cannot damage the progress so far.
+                new_file = partial_file.with_suffix(".new.npy")
+                np.save(new_file, np.concatenate(batches))
+                new_file.replace(partial_file)
     return np.concatenate(batches)
 
 
@@ -110,8 +134,13 @@ def save_neighbour_preview(embeddings, image_indexes, images):
     plt.close(figure)
 
 
-def main():
+def main(arguments=None):
     """Embed each unique photo once, check the result and save it."""
+    parser = argparse.ArgumentParser(description="Make CLIP embeddings.")
+    parser.add_argument("--large", action="store_true", help="use the larger CLIP model")
+    if parser.parse_args(arguments).large:
+        use_large_clip()
+
     trials = pd.read_csv(config.TRIAL_TABLE_FILE)
     image_indexes = np.unique(trials["image_index"])  # sorted, without repeats
     print(f"Embedding {len(image_indexes)} photos with {config.CLIP_MODEL}...")
@@ -119,7 +148,8 @@ def main():
 
     with h5py.File(config.DATA_DIR / config.IMAGE_FILE) as image_file:
         images = image_file["images"]
-        embeddings = embed_all(images, image_indexes, model)
+        partial_file = config.EMBEDDINGS_FILE.with_suffix(".partial.npy")
+        embeddings = embed_all(images, image_indexes, model, partial_file)
         difference = check_embeddings(embeddings, image_indexes, images, model)
 
         # Preview training photos only, so the test photos stay unseen.
@@ -138,6 +168,7 @@ def main():
         "torch_version": torch.__version__,
     }
     config.EMBEDDING_INFO_FILE.write_text(json.dumps(info, indent=2))
+    partial_file.unlink()  # finished, so the saved progress is no longer needed
 
     print(f"\nEmbeddings: {embeddings.shape}, {embeddings.dtype}, all of length 1")
     print(f"Alone versus in a batch: largest difference {difference:.1e}")

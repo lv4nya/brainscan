@@ -95,8 +95,44 @@ def test_whole_script_saves_matching_files(photos, monkeypatch, tmp_path):
                   "image_index": [40, 3, 40, 8, 3, 21, 60, 77, 50]}
                  ).to_csv(config.TRIAL_TABLE_FILE, index=False)
 
-    assert make_embeddings.main() == 0
+    assert make_embeddings.main([]) == 0
     assert np.load(config.EMBEDDING_INDEX_FILE).tolist() == [3, 8, 21, 40, 50, 60, 77]
     assert np.load(config.EMBEDDINGS_FILE).shape == (7, 3)
     assert json.loads(config.EMBEDDING_INFO_FILE.read_text())["photos"] == 7
     assert config.NEIGHBOUR_PREVIEW_FILE.exists()
+    assert not list(tmp_path.glob("*partial*"))
+
+
+def test_interrupted_run_continues_and_gives_the_same_result(photos, monkeypatch, tmp_path):
+    monkeypatch.setattr(config, "CLIP_BATCH_SIZE", 4)
+    image_indexes = np.arange(0, 100, 2)
+    partial_file = tmp_path / "embeddings.partial.npy"
+    complete = make_embeddings.embed_all(photos, image_indexes, FakeClip())
+
+    class InterruptedClip(FakeClip):
+        calls = 0
+
+        def encode_image(self, batch):
+            self.calls += 1
+            if self.calls > 11:
+                raise KeyboardInterrupt
+            return super().encode_image(batch)
+
+    with pytest.raises(KeyboardInterrupt):
+        make_embeddings.embed_all(photos, image_indexes, InterruptedClip(), partial_file)
+    assert len(np.load(partial_file)) == 40  # the last save came after 10 batches
+
+    continued = make_embeddings.embed_all(photos, image_indexes, FakeClip(), partial_file)
+    np.testing.assert_allclose(continued, complete)
+
+
+def test_large_option_uses_its_own_model_and_files(monkeypatch):
+    names = ["CLIP_MODEL", "CLIP_WEIGHTS", "EMBEDDINGS_FILE", "EMBEDDING_INDEX_FILE",
+             "EMBEDDING_INFO_FILE", "NEIGHBOUR_PREVIEW_FILE"]
+    before = {name: getattr(config, name) for name in names}
+    for name in names:
+        monkeypatch.setattr(config, name, before[name])  # restores it afterwards
+    make_embeddings.use_large_clip()
+    assert config.CLIP_MODEL == "ViT-L-14"
+    for name in names:
+        assert getattr(config, name) != before[name]

@@ -64,3 +64,12 @@ SESSION_COUNTS = [1, 2, 5, 10, 20, 40]
 
 RESULTS_DIR = PROJECT_DIR / "results"  # summary numbers only, safe to commit
 VALIDATION_FILE = RESULTS_DIR / "validation.json"
+
+# A larger CLIP model, tested as a possible replacement. Its files have their own
+# names, so the current embeddings are never overwritten.
+LARGE_CLIP_MODEL = "ViT-L-14"
+LARGE_CLIP_WEIGHTS = "laion2b_s32b_b82k"
+LARGE_EMBEDDINGS_FILE = OUTPUTS_DIR / "large_clip_embeddings.npy"
+LARGE_EMBEDDING_INDEX_FILE = OUTPUTS_DIR / "large_clip_image_indices.npy"
+LARGE_EMBEDDING_INFO_FILE = OUTPUTS_DIR / "large_clip_embeddings.json"
+LARGE_NEIGHBOUR_PREVIEW_FILE = OUTPUTS_DIR / "large_neighbour_preview.png"
