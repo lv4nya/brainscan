@@ -131,3 +131,18 @@ def average_repeats(predictions, image_indexes):
     np.add.at(averages, group, predictions)
     repeat_counts = np.bincount(group)
     return averages / repeat_counts[:, None], unique_images
+
+
+def load_voxels(voxels, rows):
+    """Read the chosen trials from the voxel file, in the order of rows.
+
+    The file is read one session at a time, which is much faster than asking h5py
+    for thousands of scattered rows.
+    """
+    rows = np.asarray(rows)
+    chosen = np.empty((len(rows), voxels.shape[1]), dtype=np.float32)
+    for start in np.unique(rows // config.TRIALS_PER_SESSION) * config.TRIALS_PER_SESSION:
+        in_session = (rows >= start) & (rows < start + config.TRIALS_PER_SESSION)
+        session_voxels = voxels[start : start + config.TRIALS_PER_SESSION]
+        chosen[in_session] = session_voxels[rows[in_session] - start]
+    return chosen

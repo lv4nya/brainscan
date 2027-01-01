@@ -11,9 +11,9 @@ Guessing at random would be right 1 time in 300, about 0.33%.
 The project uses one participant, `subj01`. The model will be tested on images
 `subj01` saw that were held out from training. It is not tested on other people.
 
-**Status:** Milestones 1 to 4: a safe downloader, the trial table, the leakage checks,
-the CLIP embeddings, the retrieval metric and a mean baseline. No model has been
-trained on brain data yet, and there are no test results.
+**Status:** Milestones 1 to 5: a safe downloader, the trial table, the leakage checks,
+the CLIP embeddings, the retrieval metric, a mean baseline and ridge regression tuned
+on validation photos. There are no test results yet.
 
 ## Setup
 
@@ -121,6 +121,27 @@ brain and always predicts the average training embedding, so it should score cha
 It reports the **percentile rank**, the share of wrong photos ranked below the right
 one. 0.5 is chance and 1.0 is perfect.
 
+## Choosing the ridge settings
+
+Ridge regression learns to predict a photo's CLIP embedding from the brain response.
+Two settings are chosen on validation photos, separately for the first 1, 2, 5, 10, 20
+and 40 sessions:
+
+- `alpha`, which controls how strongly the model is kept simple.
+- Centring, which means subtracting the average training embedding before comparing.
+
+Each choice is compared with the mean baseline and with a shuffled control, where the
+link between brain responses and photos is broken on purpose. Start with the quick
+check on one session:
+
+```powershell
+.venv\Scripts\python tune_ridge.py --quick
+.venv\Scripts\python tune_ridge.py
+```
+
+The full run saves `results/validation.json`. These scores were used to choose
+settings, so they are not the project's results. The test photos are not used here.
+
 ## Running the tests
 
 The tests use made-up data. They need no internet and no NSD data:
@@ -136,6 +157,7 @@ The tests use made-up data. They need no internet and no NSD data:
 | The minimal file list and safe downloader | NSD brain recordings, collected by the NSD team |
 | Trial table, grouped validation split and leakage checks | Preprocessed `subj01` files and the official test split, from the MindEye2 authors |
 | Retrieval metric and mean baseline | NumPy for the calculations |
+| Ridge tuning and shuffled control | scikit-learn's `Ridge` and `StandardScaler` |
 | Script that applies CLIP to the photos | Pretrained CLIP weights from LAION, through OpenCLIP |
 | Tests for all of the above | Open-source Python libraries, listed in `requirements.txt` |
 

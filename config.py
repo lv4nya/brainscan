@@ -54,3 +54,13 @@ NEIGHBOUR_PREVIEW_FILE = OUTPUTS_DIR / "neighbour_preview.png"
 # Retrieval test (PRD section 8): 30 random draws of 300 photos each.
 DRAW_COUNT = 30
 CANDIDATE_COUNT = 300
+
+# Ridge regression (PRD sections 7.3 and 8.5). Settings are chosen on validation
+# photos only, separately for each number of training sessions.
+RIDGE_ALPHAS = [1e2, 1e3, 1e4, 1e5, 1e6]
+SMALLEST_ALPHA = 1e-2  # never extend the search beyond these two values
+LARGEST_ALPHA = 1e10
+SESSION_COUNTS = [1, 2, 5, 10, 20, 40]
+
+RESULTS_DIR = PROJECT_DIR / "results"  # summary numbers only, safe to commit
+VALIDATION_FILE = RESULTS_DIR / "validation.json"
