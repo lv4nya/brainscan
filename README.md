@@ -87,8 +87,9 @@ both training and test data, so the split is by photo. The test set is the offic
 The MindEye2 authors had already normalised the voxel values. Measured on the file,
 each voxel has a mean of 0 and a standard deviation of 1 over the 27,000 training
 trials together, but not over the test trials. This suggests that test trials were not
-used for that step. It also means the values reflect all 40 sessions, so experiments
-that train on only a few sessions will benefit slightly from later ones.
+used for that step. It should not affect our scores, because we rescale every voxel
+again using only our own training trials, which cancels it out. We cannot check any
+processing that came before it, such as how the voxels were chosen.
 
 ## Making the CLIP embeddings
 
@@ -141,6 +142,16 @@ check on one session:
 
 The full run saves `results/validation.json`. These scores were used to choose
 settings, so they are not the project's results. The test photos are not used here.
+
+## Checking for leakage
+
+This looks for reasons to distrust the validation score. It repeats the scoring with
+separately written code, looks for near-copies of training photos, misaligns the brain
+data on purpose and tries new validation photos. Run `tune_ridge.py` first:
+
+```powershell
+.venv\Scripts\python check_leakage.py
+```
 
 ## Running the tests
 
