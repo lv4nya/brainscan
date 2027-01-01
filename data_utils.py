@@ -75,10 +75,10 @@ def check_trial_table(trials):
         raise ValueError("global_trial and session disagree")
 
 
-def split_train_validation(train_trials):
+def split_train_validation(train_trials, seed=config.SEED):
     """Move 10% of the unique training images, with all repeats, to validation."""
     splitter = GroupShuffleSplit(
-        n_splits=1, test_size=config.VALIDATION_SHARE, random_state=config.SEED
+        n_splits=1, test_size=config.VALIDATION_SHARE, random_state=seed
     )
     # Grouping by image keeps repeats together. Splitting by trial would put the
     # same photo on both sides and make the validation score look too good.
@@ -146,3 +146,21 @@ def load_voxels(voxels, rows):
         session_voxels = voxels[start : start + config.TRIALS_PER_SESSION]
         chosen[in_session] = session_voxels[rows[in_session] - start]
     return chosen
+
+
+def scale_within_sessions(train_voxels, train_sessions, other_voxels, other_sessions):
+    """Scale each voxel separately in each session, changing both arrays in place.
+
+    The averages come from training trials only, and are then applied to the other
+    trials of the same session.
+    """
+    if not set(other_sessions) <= set(train_sessions):
+        raise ValueError("a session has no training trials to learn its scaling from")
+    for session in np.unique(train_sessions):
+        in_train = train_sessions == session
+        mean = train_voxels[in_train].mean(axis=0)
+        spread = train_voxels[in_train].std(axis=0)
+        spread[spread == 0] = 1  # a voxel that never changes stays at zero
+        train_voxels[in_train] = (train_voxels[in_train] - mean) / spread
+        in_other = other_sessions == session
+        other_voxels[in_other] = (other_voxels[in_other] - mean) / spread
