@@ -1,6 +1,6 @@
-"""Make the results table and the sessions plot from results/test_results.json.
+"""Make the results table and both plots from the saved results.
 
-Run this after final_test.py:
+Run this after final_test.py and analyse_failures.py:
     python make_figures.py
 """
 
@@ -16,6 +16,9 @@ import numpy as np
 import config
 
 BLUE, ORANGE, INK, GREY, GRID = "#257de0", "#f47230", "#191919", "#666666", "#e6e6e6"
+LIGHT_GREY = "#bdbdbd"
+plt.rcParams.update({"font.family": "sans-serif", "font.size": 11, "svg.fonttype": "none",
+                     "svg.hashsalt": "fixed"})
 
 ROW_NAMES = {
     "mean_baseline": "Mean baseline",
@@ -53,8 +56,6 @@ def make_sessions_plot(report):
     """Draw accuracy against the number of training sessions."""
     counts = report["session_counts"]
     sessions = [item["sessions"] for item in counts]
-    plt.rcParams.update({"font.family": "sans-serif", "font.size": 11, "svg.fonttype": "none",
-                         "svg.hashsalt": "fixed"})
     figure, axis = plt.subplots(figsize=(8, 4.8))
 
     for key, label, colour in [("ridge_averaged", "Three viewings averaged", BLUE),
@@ -98,13 +99,44 @@ def make_sessions_plot(report):
     plt.close(figure)
 
 
+def make_rank_plot(summary):
+    """Draw where the right photo landed in the ranking, beside random guessing."""
+    names = [str(first) if first == last else f"{first}–{last}"
+             for first, last in summary["place_groups"]]
+    positions = np.arange(len(names))
+    figure, axis = plt.subplots(figsize=(8, 4.8))
+    for offset, key, label, colour in [(-0.2, "share_in_group", "Ridge", BLUE),
+                                       (0.2, "share_in_group_if_guessing", "Guessing", LIGHT_GREY)]:
+        shares = 100 * np.array(summary[key])
+        bars = axis.bar(positions + offset, shares, width=0.37, color=colour, label=label)
+        labels = [f"{share:.0f}%" if share >= 1 else f"{share:.1f}%" for share in shares]
+        axis.bar_label(bars, labels, padding=3, color=INK, fontsize=10)
+    axis.set_xticks(positions, names)
+    axis.set_yticks([])
+    axis.set_xlabel("Place of the right photo among 300 (groups are not equally wide)", color=GREY)
+    axis.set_title("Where the right photo landed in the ranking (share of answers)", loc="left", color=INK,
+                   fontsize=13, pad=14)
+    axis.legend(frameon=False, loc="upper center", ncols=2, labelcolor=INK)
+    axis.spines[["top", "right", "left"]].set_visible(False)
+    axis.spines["bottom"].set_color(GRID)
+    axis.tick_params(colors=GREY, length=0)
+    figure.text(0.01, 0.01, "One participant (subj01), held-out photos, three viewings averaged, "
+                "30 draws.", fontsize=9, color=GREY)
+    figure.subplots_adjust(left=0.04, right=0.97, top=0.88, bottom=0.2)
+    figure.savefig(config.RANK_FIGURE_FILE, metadata={"Date": None})
+    plt.close(figure)
+
+
 def main():
-    """Make the table and the plot. Every number comes from the results file."""
+    """Make the table and the plots. Every number comes from the results files."""
     report = json.loads(config.TEST_RESULTS_FILE.read_text())
     make_table(report)
     make_sessions_plot(report)
     print(config.RESULTS_TABLE_FILE.read_text(encoding="utf-8"))
     print(f"Saved {config.SESSIONS_FIGURE_FILE}")
+    if config.FAILURE_SUMMARY_FILE.exists():
+        make_rank_plot(json.loads(config.FAILURE_SUMMARY_FILE.read_text()))
+        print(f"Saved {config.RANK_FIGURE_FILE}")
     return 0
 
 

@@ -80,3 +80,8 @@ RESULTS_TABLE_FILE = RESULTS_DIR / "results_table.md"
 TEST_PREDICTIONS_FILE = OUTPUTS_DIR / "test_predictions.npz"  # private, never commit
 FIGURES_DIR = PROJECT_DIR / "site" / "figures"
 SESSIONS_FIGURE_FILE = FIGURES_DIR / "sessions_vs_accuracy.svg"
+
+# Failure analysis (PRD Milestone 7). The summary holds totals only, never photo numbers.
+FAILURE_SUMMARY_FILE = RESULTS_DIR / "failure_summary.json"
+FAILURE_CATEGORIES_FILE = RESULTS_DIR / "failure_categories.json"
+RANK_FIGURE_FILE = FIGURES_DIR / "rank_histogram.svg"

@@ -13,6 +13,7 @@ import pytest
 # Let the tests import the scripts in the folder above this one.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+import analyse_failures
 import config
 import final_test
 import make_figures
@@ -24,11 +25,13 @@ PHOTOS, TRIALS = 400, 1200
 def project(monkeypatch, tmp_path):
     """Make a small project with its own Git repository and fake data."""
     for name in ["TRIAL_TABLE_FILE", "EMBEDDINGS_FILE", "EMBEDDING_INDEX_FILE",
-                 "TEST_PREDICTIONS_FILE", "SESSIONS_FIGURE_FILE"]:
+                 "TEST_PREDICTIONS_FILE", "SESSIONS_FIGURE_FILE",
+                 "RANK_FIGURE_FILE"]:
         monkeypatch.setattr(config, name, tmp_path / getattr(config, name).name)
     results = tmp_path / "results"
     results.mkdir()
-    for name in ["VALIDATION_FILE", "TEST_RESULTS_FILE", "RESULTS_TABLE_FILE"]:
+    for name in ["VALIDATION_FILE", "TEST_RESULTS_FILE", "RESULTS_TABLE_FILE",
+                 "FAILURE_SUMMARY_FILE"]:
         monkeypatch.setattr(config, name, results / getattr(config, name).name)
     for name in ["PROJECT_DIR", "DATA_DIR", "FIGURES_DIR"]:
         monkeypatch.setattr(config, name, tmp_path)
@@ -131,3 +134,15 @@ def test_table_and_plot_come_from_the_results_file(project):
     picture = config.SESSIONS_FIGURE_FILE.read_text(encoding="utf-8")
     assert "Chance" in picture and "50.0%" in picture
     assert "MindEye" not in picture
+
+
+def test_failure_summary_agrees_with_the_final_score(project):
+    final_test.main([])
+    report = json.loads(config.TEST_RESULTS_FILE.read_text())
+    analyse_failures.main()
+    summary = json.loads(config.FAILURE_SUMMARY_FILE.read_text())
+    scores = report["session_counts"][-1]["draw_scores"]["ridge_averaged"]
+    assert summary["top1"] == pytest.approx(np.mean(scores))
+    assert sum(summary["share_in_group"]) == pytest.approx(1)
+    assert make_figures.main() == 0
+    assert "Guessing" in config.RANK_FIGURE_FILE.read_text(encoding="utf-8")

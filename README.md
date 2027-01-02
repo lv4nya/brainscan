@@ -205,6 +205,19 @@ exist. Rehearse first, because the rehearsal uses validation photos instead:
 
 The last command makes the results table and the plot from the saved results.
 
+## Studying the mistakes
+
+This summarises the final model's mistakes as totals, and draws where the right photo
+landed in the ranking. It does not change or retest the model:
+
+```powershell
+.venv\Scripts\python analyse_failures.py
+.venv\Scripts\python make_figures.py
+```
+
+Then open `notebooks/02_failure_analysis.ipynb` to see examples chosen by fixed rules.
+Clear its outputs before you commit it, because they contain NSD photos.
+
 ## Running the tests
 
 The tests use made-up data. They need no internet and no NSD data:
