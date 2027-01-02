@@ -35,7 +35,22 @@ The test was run once, with the settings already committed. The score is 4 to 5 
 below what the same settings reached on validation photos (51.6% on average over four
 splits). Part of that gap may be chance, and the rest is unexplained.
 
-**Status:** Milestones 1 to 6 are finished. Failure analysis comes next.
+## Where it fails
+
+Most mistakes are near misses. The right photo is in the model's top 5 about 80% of the
+time.
+
+![The right photo came first 47% of the time and in places 2 to 5 another 33%](site/figures/rank_histogram.svg)
+
+Twenty random mistakes were sorted by eye. In 12 of them, the chosen photo had the same
+type of scene (8) or the same main object (4). Another 6 shared only layout or colours,
+and 2 had no clear link. This is a small sample, sorted by one person who had seen
+suggested labels for the first four.
+
+The model also chooses some photos far too often: one tenth of the test photos received
+57% of the wrong choices. The reason was not tested.
+
+**Status:** Milestones 1 to 7 are finished. The project website comes next.
 
 ## Setup
 
