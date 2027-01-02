@@ -4,15 +4,38 @@ When someone looks at a photo in an MRI scanner, the scanner records a pattern o
 brain activity. This project asks: given only that pattern, can a simple model
 pick the right photo out of 300 candidates?
 
-The plan is to turn each photo into numbers with a frozen, pretrained CLIP model,
-then train a ridge regression to predict those numbers from brain activity.
+Each photo is turned into numbers with a frozen, pretrained CLIP model. A ridge
+regression then learns to predict those numbers from brain activity.
 Guessing at random would be right 1 time in 300, about 0.33%.
 
-The project uses one participant, `subj01`. The model will be tested on images
+The project uses one participant, `subj01`. The model is tested on images
 `subj01` saw that were held out from training. It is not tested on other people.
 
-**Status:** Milestones 1 to 5 are finished, and the settings are frozen. The code for
-the one-time final test is ready. There are no test results yet.
+## Results
+
+On official test photos that were held out from training, the model picked the exact
+photo out of 300 about 47% of the time, after averaging three viewings of each photo.
+
+Trained on 40 sessions (27,000 trials).
+
+| Model | Top-1 out of 300 | Spread over 30 draws |
+|---|---|---|
+| Chance | 0.33% | |
+| Mean baseline | 0.33% | ± 0.00 |
+| Ridge, shuffled control | 0.34% | ± 0.28 |
+| **Ridge, repeats averaged** | 46.74% | ± 2.04 |
+| Ridge, single trials | 32.74% | ± 2.35 |
+
+The spread shows how much the score depends on which 300 photos are drawn. It does not
+show how results would vary between people.
+
+![Accuracy rises with more training sessions, from 15% with one session to 47% with 40](site/figures/sessions_vs_accuracy.svg)
+
+The test was run once, with the settings already committed. The score is 4 to 5 points
+below what the same settings reached on validation photos (51.6% on average over four
+splits). Part of that gap may be chance, and the rest is unexplained.
+
+**Status:** Milestones 1 to 6 are finished. Failure analysis comes next.
 
 ## Setup
 
@@ -107,7 +130,7 @@ because it contains NSD photos.
 
 ## Scoring
 
-The main score will be **top-1 retrieval**: for each brain response, is the right photo
+The main score is **top-1 retrieval**: for each brain response, is the right photo
 the most similar of 300 candidates? It is repeated for 30 fixed random draws. The code
 is in `retrieval.py`.
 
