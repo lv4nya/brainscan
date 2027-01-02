@@ -1,0 +1,405 @@
+{
+  "note": "Validation scores for choosing settings. These are not test results.",
+  "metric": "average percentile rank (0.5 is chance, 1.0 is perfect)",
+  "seed": 42,
+  "clip_model": "ViT-B-32",
+  "clip_weights": "laion2b_s34b_b79k",
+  "session_counts": [
+    {
+      "sessions": 1,
+      "training_trials": 626,
+      "validation_trials": 62,
+      "validation_photos": 54,
+      "chosen": {
+        "alpha": 1000.0,
+        "centred": true,
+        "percentile_rank": 0.9346610761705102
+      },
+      "chosen_alpha_is_at_edge": false,
+      "mean_baseline": 0.5,
+      "shuffled_control": 0.4937106918238994,
+      "all_results": [
+        {
+          "alpha": 100.0,
+          "centred": false,
+          "percentile_rank": 0.893780573025856
+        },
+        {
+          "alpha": 100.0,
+          "centred": true,
+          "percentile_rank": 0.9339622641509435
+        },
+        {
+          "alpha": 1000.0,
+          "centred": false,
+          "percentile_rank": 0.8948287910552061
+        },
+        {
+          "alpha": 1000.0,
+          "centred": true,
+          "percentile_rank": 0.9346610761705102
+        },
+        {
+          "alpha": 10000.0,
+          "centred": false,
+          "percentile_rank": 0.8665269042627535
+        },
+        {
+          "alpha": 10000.0,
+          "centred": true,
+          "percentile_rank": 0.9252271139063593
+        },
+        {
+          "alpha": 100000.0,
+          "centred": false,
+          "percentile_rank": 0.753319357092942
+        },
+        {
+          "alpha": 100000.0,
+          "centred": true,
+          "percentile_rank": 0.8955276030747731
+        },
+        {
+          "alpha": 1000000.0,
+          "centred": false,
+          "percentile_rank": 0.5863032844164919
+        },
+        {
+          "alpha": 1000000.0,
+          "centred": true,
+          "percentile_rank": 0.8658280922431869
+        }
+      ]
+    },
+    {
+      "sessions": 2,
+      "training_trials": 1201,
+      "validation_trials": 157,
+      "validation_photos": 99,
+      "chosen": {
+        "alpha": 10000.0,
+        "centred": true,
+        "percentile_rank": 0.9502164502164502
+      },
+      "chosen_alpha_is_at_edge": false,
+      "mean_baseline": 0.5,
+      "shuffled_control": 0.4916512059369202,
+      "all_results": [
+        {
+          "alpha": 100.0,
+          "centred": false,
+          "percentile_rank": 0.898577612863327
+        },
+        {
+          "alpha": 100.0,
+          "centred": true,
+          "percentile_rank": 0.9488765203050916
+        },
+        {
+          "alpha": 1000.0,
+          "centred": false,
+          "percentile_rank": 0.8950731807874666
+        },
+        {
+          "alpha": 1000.0,
+          "centred": true,
+          "percentile_rank": 0.9487734487734488
+        },
+        {
+          "alpha": 10000.0,
+          "centred": false,
+          "percentile_rank": 0.8790970933828077
+        },
+        {
+          "alpha": 10000.0,
+          "centred": true,
+          "percentile_rank": 0.9502164502164502
+        },
+        {
+          "alpha": 100000.0,
+          "centred": false,
+          "percentile_rank": 0.8015873015873016
+        },
+        {
+          "alpha": 100000.0,
+          "centred": true,
+          "percentile_rank": 0.9348587920016491
+        },
+        {
+          "alpha": 1000000.0,
+          "centred": false,
+          "percentile_rank": 0.626571840857555
+        },
+        {
+          "alpha": 1000000.0,
+          "centred": true,
+          "percentile_rank": 0.8878581735724593
+        }
+      ]
+    },
+    {
+      "sessions": 5,
+      "training_trials": 3080,
+      "validation_trials": 330,
+      "validation_photos": 227,
+      "chosen": {
+        "alpha": 10000.0,
+        "centred": true,
+        "percentile_rank": 0.9707808662430315
+      },
+      "chosen_alpha_is_at_edge": false,
+      "mean_baseline": 0.5,
+      "shuffled_control": 0.4887528751315738,
+      "all_results": [
+        {
+          "alpha": 100.0,
+          "centred": false,
+          "percentile_rank": 0.9199836263693422
+        },
+        {
+          "alpha": 100.0,
+          "centred": true,
+          "percentile_rank": 0.9557717048068302
+        },
+        {
+          "alpha": 1000.0,
+          "centred": false,
+          "percentile_rank": 0.9231803828310787
+        },
+        {
+          "alpha": 1000.0,
+          "centred": true,
+          "percentile_rank": 0.9628279599235897
+        },
+        {
+          "alpha": 10000.0,
+          "centred": false,
+          "percentile_rank": 0.912362091146544
+        },
+        {
+          "alpha": 10000.0,
+          "centred": true,
+          "percentile_rank": 0.9707808662430315
+        },
+        {
+          "alpha": 100000.0,
+          "centred": false,
+          "percentile_rank": 0.8383493820903669
+        },
+        {
+          "alpha": 100000.0,
+          "centred": true,
+          "percentile_rank": 0.9494171767182567
+        },
+        {
+          "alpha": 1000000.0,
+          "centred": false,
+          "percentile_rank": 0.6945733109820279
+        },
+        {
+          "alpha": 1000000.0,
+          "centred": true,
+          "percentile_rank": 0.8965732330123583
+        }
+      ]
+    },
+    {
+      "sessions": 10,
+      "training_trials": 6138,
+      "validation_trials": 665,
+      "validation_photos": 408,
+      "chosen": {
+        "alpha": 10000.0,
+        "centred": true,
+        "percentile_rank": 0.9758153875800935
+      },
+      "chosen_alpha_is_at_edge": false,
+      "mean_baseline": 0.5,
+      "shuffled_control": 0.4833068362480127,
+      "all_results": [
+        {
+          "alpha": 100.0,
+          "centred": false,
+          "percentile_rank": 0.9221587898058484
+        },
+        {
+          "alpha": 100.0,
+          "centred": true,
+          "percentile_rank": 0.9482283085224261
+        },
+        {
+          "alpha": 1000.0,
+          "centred": false,
+          "percentile_rank": 0.9327214915450209
+        },
+        {
+          "alpha": 1000.0,
+          "centred": true,
+          "percentile_rank": 0.9633256250903307
+        },
+        {
+          "alpha": 10000.0,
+          "centred": false,
+          "percentile_rank": 0.9311075781664017
+        },
+        {
+          "alpha": 10000.0,
+          "centred": true,
+          "percentile_rank": 0.9758153875800935
+        },
+        {
+          "alpha": 100000.0,
+          "centred": false,
+          "percentile_rank": 0.8763790528496411
+        },
+        {
+          "alpha": 100000.0,
+          "centred": true,
+          "percentile_rank": 0.9660054439466204
+        },
+        {
+          "alpha": 1000000.0,
+          "centred": false,
+          "percentile_rank": 0.742074962663198
+        },
+        {
+          "alpha": 1000000.0,
+          "centred": true,
+          "percentile_rank": 0.9275786481668834
+        }
+      ]
+    },
+    {
+      "sessions": 20,
+      "training_trials": 12141,
+      "validation_trials": 1368,
+      "validation_photos": 671,
+      "chosen": {
+        "alpha": 10000.0,
+        "centred": true,
+        "percentile_rank": 0.9836710634606401
+      },
+      "chosen_alpha_is_at_edge": false,
+      "mean_baseline": 0.5,
+      "shuffled_control": 0.4919723291144872,
+      "all_results": [
+        {
+          "alpha": 100.0,
+          "centred": false,
+          "percentile_rank": 0.9030584781012968
+        },
+        {
+          "alpha": 100.0,
+          "centred": true,
+          "percentile_rank": 0.9312676557599483
+        },
+        {
+          "alpha": 1000.0,
+          "centred": false,
+          "percentile_rank": 0.9352403407700691
+        },
+        {
+          "alpha": 1000.0,
+          "centred": true,
+          "percentile_rank": 0.9709122049958849
+        },
+        {
+          "alpha": 10000.0,
+          "centred": false,
+          "percentile_rank": 0.9359877216006406
+        },
+        {
+          "alpha": 10000.0,
+          "centred": true,
+          "percentile_rank": 0.9836710634606401
+        },
+        {
+          "alpha": 100000.0,
+          "centred": false,
+          "percentile_rank": 0.8908445848254999
+        },
+        {
+          "alpha": 100000.0,
+          "centred": true,
+          "percentile_rank": 0.9767244255622038
+        },
+        {
+          "alpha": 1000000.0,
+          "centred": false,
+          "percentile_rank": 0.7752563560735813
+        },
+        {
+          "alpha": 1000000.0,
+          "centred": true,
+          "percentile_rank": 0.9456992237026494
+        }
+      ]
+    },
+    {
+      "sessions": 40,
+      "training_trials": 24300,
+      "validation_trials": 2700,
+      "validation_photos": 900,
+      "chosen": {
+        "alpha": 10000.0,
+        "centred": true,
+        "percentile_rank": 0.9905895439377086
+      },
+      "chosen_alpha_is_at_edge": false,
+      "mean_baseline": 0.5,
+      "shuffled_control": 0.49744160177975527,
+      "all_results": [
+        {
+          "alpha": 100.0,
+          "centred": false,
+          "percentile_rank": 0.9398467432950192
+        },
+        {
+          "alpha": 100.0,
+          "centred": true,
+          "percentile_rank": 0.9718749227536768
+        },
+        {
+          "alpha": 1000.0,
+          "centred": false,
+          "percentile_rank": 0.9514398714621184
+        },
+        {
+          "alpha": 1000.0,
+          "centred": true,
+          "percentile_rank": 0.9848856754418489
+        },
+        {
+          "alpha": 10000.0,
+          "centred": false,
+          "percentile_rank": 0.9494364108268446
+        },
+        {
+          "alpha": 10000.0,
+          "centred": true,
+          "percentile_rank": 0.9905895439377086
+        },
+        {
+          "alpha": 100000.0,
+          "centred": false,
+          "percentile_rank": 0.9103139290569768
+        },
+        {
+          "alpha": 100000.0,
+          "centred": true,
+          "percentile_rank": 0.9862884686688913
+        },
+        {
+          "alpha": 1000000.0,
+          "centred": false,
+          "percentile_rank": 0.8090409096527006
+        },
+        {
+          "alpha": 1000000.0,
+          "centred": true,
+          "percentile_rank": 0.9628859226300828
+        }
+      ]
+    }
+  ]
+}
