@@ -1,0 +1,58 @@
+{
+  "note": "Official test photos, 40 sessions, repeats averaged, all 30 draws of 300.",
+  "top1": 0.46744444444444444,
+  "median_place": 2.0,
+  "place_groups": [
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      5
+    ],
+    [
+      6,
+      10
+    ],
+    [
+      11,
+      50
+    ],
+    [
+      51,
+      100
+    ],
+    [
+      101,
+      300
+    ]
+  ],
+  "share_in_group": [
+    0.46744444444444444,
+    0.3347777777777778,
+    0.09411111111111112,
+    0.10288888888888889,
+    0.0007777777777777777,
+    0.0
+  ],
+  "share_in_group_if_guessing": [
+    0.0033333333333333335,
+    0.013333333333333334,
+    0.016666666666666666,
+    0.13333333333333333,
+    0.16666666666666666,
+    0.6666666666666666
+  ],
+  "popular_photos": {
+    "most_choices_per_draw_for_one_photo": 13.4,
+    "photos_chosen_over_3_times_per_draw": 57,
+    "photos_never_chosen": 203,
+    "photos_offered": 1000,
+    "share_of_wrong_choices_from_top_tenth": 0.5697892760275401
+  },
+  "similarity_to_right_photo": {
+    "wrong_choice": 0.38386672735214233,
+    "random_photo": 0.006734397727996111
+  }
+}
