@@ -11,9 +11,8 @@ Guessing at random would be right 1 time in 300, about 0.33%.
 The project uses one participant, `subj01`. The model will be tested on images
 `subj01` saw that were held out from training. It is not tested on other people.
 
-**Status:** Milestones 1 to 5: a safe downloader, the trial table, the leakage checks,
-the CLIP embeddings, the retrieval metric, a mean baseline and ridge regression tuned
-on validation photos. There are no test results yet.
+**Status:** Milestones 1 to 5 are finished, and the settings are frozen. The code for
+the one-time final test is ready. There are no test results yet.
 
 ## Setup
 
@@ -152,6 +151,36 @@ data on purpose and tries new validation photos. Run `tune_ridge.py` first:
 ```powershell
 .venv\Scripts\python check_leakage.py
 ```
+
+## Ideas that did not help
+
+Each was tested on four validation splits. The rule was set in advance: keep a change
+only if top-1 improves in every split, and by at least 1 point on average.
+
+| Setting | Average top-1 out of 300, validation photos |
+|---|---|
+| **Kept: `ViT-B-32`, `alpha` 10,000, voxels scaled over all sessions** | **51.6%** |
+| Voxels scaled within each session | 51.2% |
+| Larger CLIP model, `ViT-L-14` | 49.6% |
+| `alpha` 30,000 | 48.9% |
+| `alpha` 3,000 | 48.8% |
+
+To repeat them, run `compare_changes.py`, or `make_embeddings.py --large` and then
+`compare_clip.py`. The larger CLIP model takes hours on a CPU.
+
+## The final test
+
+The official test photos are scored once, with settings already committed to Git. The
+script stops if the code or settings have uncommitted changes, or if results already
+exist. Rehearse first, because the rehearsal uses validation photos instead:
+
+```powershell
+.venv\Scripts\python final_test.py --rehearsal
+.venv\Scripts\python final_test.py
+.venv\Scripts\python make_figures.py
+```
+
+The last command makes the results table and the plot from the saved results.
 
 ## Running the tests
 

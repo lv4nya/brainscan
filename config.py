@@ -73,3 +73,10 @@ LARGE_EMBEDDINGS_FILE = OUTPUTS_DIR / "large_clip_embeddings.npy"
 LARGE_EMBEDDING_INDEX_FILE = OUTPUTS_DIR / "large_clip_image_indices.npy"
 LARGE_EMBEDDING_INFO_FILE = OUTPUTS_DIR / "large_clip_embeddings.json"
 LARGE_NEIGHBOUR_PREVIEW_FILE = OUTPUTS_DIR / "large_neighbour_preview.png"
+
+# The one-time test on the official test photos (PRD sections 8.3 and 8.5).
+TEST_RESULTS_FILE = RESULTS_DIR / "test_results.json"  # summary numbers only
+RESULTS_TABLE_FILE = RESULTS_DIR / "results_table.md"
+TEST_PREDICTIONS_FILE = OUTPUTS_DIR / "test_predictions.npz"  # private, never commit
+FIGURES_DIR = PROJECT_DIR / "site" / "figures"
+SESSIONS_FIGURE_FILE = FIGURES_DIR / "sessions_vs_accuracy.svg"
